@@ -203,16 +203,17 @@ technology was chosen and what was rejected.
 All commands run from the repository root. [`docs/running.md`](docs/running.md) covers each in
 depth.
 
-| Command                               | What it does                                                                          |
-| ------------------------------------- | ------------------------------------------------------------------------------------- |
-| `npm run emulators`                   | Start the Auth, Firestore, Storage and Functions emulators; `:persist` keeps the data |
-| `npm run emulators:lan`               | Expose the emulators to a physical device on your network                             |
-| `npm run seed:all -- <lat> <lng>`     | Seed 12 black spots and 42 incident reports around a point                            |
-| `npm start`                           | Start Metro once the development build is installed                                   |
-| `npm run admin`                       | Run the moderation dashboard at <http://localhost:3000>                               |
-| `npm run grant-role -- <email> admin` | Grant the first administrator, deliberately from outside the system                   |
-| `npm run analytics`                   | Run the analytics API at <http://localhost:8000>, with OpenAPI docs at `/docs`        |
-| `npm run analyse`                     | Trigger a dry-run analysis; add `-- --write` to store the candidates                  |
+| Command                               | What it does                                                                                                                 |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `npm run emulators`                   | Start the Auth, Firestore, Storage and Functions emulators; `:persist` keeps the data                                        |
+| `npm run emulators:lan`               | Expose the emulators to a physical device on your network; refuses to start while `functions/.secret.local` holds a real key |
+| `npm run seed:all -- <lat> <lng>`     | Seed 12 black spots and 42 incident reports around a point                                                                   |
+| `npm start`                           | Start Metro once the development build is installed                                                                          |
+| `npm run admin`                       | Run the moderation dashboard at <http://localhost:3000>                                                                      |
+| `npm run confirm-email -- <email>`    | Mark an emulator account's address as verified, which reports and roles both require                                         |
+| `npm run grant-role -- <email> admin` | Grant the first administrator, deliberately from outside the system; the address must be verified                            |
+| `npm run analytics`                   | Run the analytics API at <http://localhost:8000>, with OpenAPI docs at `/docs` (emulator only)                               |
+| `npm run analyse`                     | Trigger a dry-run analysis; add `-- --write` to store the candidates                                                         |
 
 ## Testing
 
@@ -273,14 +274,15 @@ the code.
 | [Nearby places](docs/nearby-places.md)                 | The keyless provider chain, and the coverage it honestly has    |
 | [ADR 0001](docs/adr/0001-platform-and-stack.md)        | Why this stack, and what was rejected                           |
 
-| Status and release                                 | What it answers                                              |
-| -------------------------------------------------- | ------------------------------------------------------------ |
-| [**Known limitations**](docs/known-limitations.md) | **What this does not do, and what has not been verified**    |
-| [What has been built](docs/what-has-been-built.md) | The phase-by-phase record of delivered work                  |
-| [Manual test plan](docs/manual-test-plan.md)       | The scenarios automation cannot reach, with recorded results |
-| [Builds and releases](docs/builds-and-releases.md) | Builds, versioning and CI, claim by claim                    |
-| [Store preparation](docs/store-preparation.md)     | What App Store and Play submission would still require       |
-| [Phase 0 audit](docs/phase-0-audit.md)             | The original audit, risk register and phased plan            |
+| Status and release                                 | What it answers                                                |
+| -------------------------------------------------- | -------------------------------------------------------------- |
+| [**Known limitations**](docs/known-limitations.md) | **What this does not do, and what has not been verified**      |
+| [Security audit](SECURITY_AUDIT.md)                | The 2026-10-24 audit: findings, fixes, and five open decisions |
+| [What has been built](docs/what-has-been-built.md) | The phase-by-phase record of delivered work                    |
+| [Manual test plan](docs/manual-test-plan.md)       | The scenarios automation cannot reach, with recorded results   |
+| [Builds and releases](docs/builds-and-releases.md) | Builds, versioning and CI, claim by claim                      |
+| [Store preparation](docs/store-preparation.md)     | What App Store and Play submission would still require         |
+| [Phase 0 audit](docs/phase-0-audit.md)             | The original audit, risk register and phased plan              |
 
 Component notes live beside their code — [`firebase/`](firebase/README.md),
 [`services/analytics/`](services/analytics/README.md) and

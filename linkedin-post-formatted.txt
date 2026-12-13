@@ -18,7 +18,7 @@ and a Python service that mines approved reports to propose new hazards.
 What I'd actually want to be asked about:
 
 → 𝗧𝗵𝗲 𝗮𝘂𝘁𝗵𝗼𝗿𝗶𝘀𝗮𝘁𝗶𝗼𝗻 𝗯𝗼𝘂𝗻𝗱𝗮𝗿𝘆.
-An algorithm never publishes a warning on its own, and nobody may approve their own report. Both enforced in Firestore security rules with their own test suite — not in application code a future refactor could quietly drop.
+An algorithm never publishes a warning on its own, and nobody may approve their own report. Firestore rules block every client write to published warnings and every client edit to a report, so the only route to approval is the dashboard's server action, where a shared, unit-tested check refuses anyone deciding their own report.
 
 → 𝗧𝗵𝗲 𝗮𝗹𝗴𝗼𝗿𝗶𝘁𝗵𝗺.
 Haversine DBSCAN (eps 150 m, min_samples 3) over approved reports, then ECLAT association-rule mining to surface co-occurring risk conditions. Every candidate it produces still waits for a human. I wrote the ECLAT implementation myself; there isn't a maintained one for Python.
